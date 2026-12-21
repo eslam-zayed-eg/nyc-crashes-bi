@@ -1,0 +1,1811 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/17/2026 11:28:59 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-BJVCHL6"
+  DTS:CreatorName="DESKTOP-BJVCHL6\win"
+  DTS:DTSID="{AD9F7E39-787E-4280-8B09-7D5F216313EB}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{B9578810-41B4-45A1-90B8-FFE041438527}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BJVCHL6\SQLEXPRESS.NYC_Crashes_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{72690198-E26E-40E1-BE94-B6CCE1160B5C}"
+      DTS:ObjectName="DESKTOP-BJVCHL6\SQLEXPRESS.NYC_Crashes_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BJVCHL6\SQLEXPRESS;Initial Catalog=NYC_Crashes_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{72690198-E26E-40E1-BE94-B6CCE1160B5C}DESKTOP-BJVCHL6\SQLEXPRESS.NYC_Crashes_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[src_Crashes_CSV]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{7CC4EB18-85AF-485E-9BB5-34490BC176A6}"
+      DTS:ObjectName="src_Crashes_CSV">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\win\Downloads\h9gi-nx95.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="crash_date"
+              DTS:DTSID="{2E95548F-5586-4E40-A4B7-F4555FE2092A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="crash_time"
+              DTS:DTSID="{0530ADDD-4ABB-4E27-BB8B-01C2EB21F424}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="borough"
+              DTS:DTSID="{63E805D1-7F4F-4288-BBBF-6256EA53EE64}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="zip_code"
+              DTS:DTSID="{C5FBCEB0-CE17-4F85-B6A1-BE031ADFD4E2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="latitude"
+              DTS:DTSID="{0BB68F89-0B44-4EBB-9E11-4FDEF745F06C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="longitude"
+              DTS:DTSID="{23F2A202-2BDB-44DD-97B9-F359928895C4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="location"
+              DTS:DTSID="{F06886A1-E807-4236-8F68-990735649649}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="on_street_name"
+              DTS:DTSID="{EDDF7C9A-8EF1-4AB4-8CE5-2EC9CEB153D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="off_street_name"
+              DTS:DTSID="{7D835C2B-823F-4B2D-9E1F-EA2E42E73C3A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cross_street_name"
+              DTS:DTSID="{E4237839-C3AF-45D7-A7D3-25D61A095A73}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_persons_injured"
+              DTS:DTSID="{4323A8E4-1F37-4762-A61E-4541E3343B69}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_persons_killed"
+              DTS:DTSID="{579DDB40-CBB7-4401-A517-84B1124B3CAA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_pedestrians_injured"
+              DTS:DTSID="{664FC12C-B08C-493C-9230-7FDA0A44F890}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_pedestrians_killed"
+              DTS:DTSID="{DD44A948-345B-4D93-AB67-1DA73826E7C6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_cyclist_injured"
+              DTS:DTSID="{1420E1F7-9803-429D-8326-C0844A6E24BC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_cyclist_killed"
+              DTS:DTSID="{32B64C90-0CCD-4014-977A-C605A18C4099}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_motorist_injured"
+              DTS:DTSID="{10A314CF-560B-4234-80EC-C14561D391D5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="number_of_motorist_killed"
+              DTS:DTSID="{8D74EADA-6506-43AD-8DB8-1B141D52AC00}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="contributing_factor_vehicle_1"
+              DTS:DTSID="{B0A7D925-5536-42E9-9A78-CB9D7604AC5F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="contributing_factor_vehicle_2"
+              DTS:DTSID="{DC1F479A-1741-40A8-AF9C-B8960595BD84}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="contributing_factor_vehicle_3"
+              DTS:DTSID="{CCD2DE61-9BA0-41D3-A5E7-A9D5D4FC1EC0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="contributing_factor_vehicle_4"
+              DTS:DTSID="{8A71C45A-DC31-426A-88B2-0BD0B9B7E2C8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="contributing_factor_vehicle_5"
+              DTS:DTSID="{18D8588D-596F-491D-8222-E7AC18E607F1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="collision_id"
+              DTS:DTSID="{DF0C1F13-B79C-4DAB-BF7F-66BA435D7410}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="vehicle_type_code1"
+              DTS:DTSID="{94B356D2-5342-48C5-9AB2-8846CCDAAB85}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="vehicle_type_code2"
+              DTS:DTSID="{6566BBD6-FD2E-4095-BD53-6FB309060DFF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="vehicle_type_code_3"
+              DTS:DTSID="{3209E7FA-6E17-46BD-B540-E908E3C4E05F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="vehicle_type_code_4"
+              DTS:DTSID="{B46CA27A-BA3F-4855-842D-96E3AFDEC3F8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="vehicle_type_code_5"
+              DTS:DTSID="{18E03EAB-5429-4A7A-B5EF-CD02AE2C5C93}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Load Crashes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{316DB995-12BB-4851-A434-2492DFC72478}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Load Crashes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Load Crashes\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input].Columns[number_of_persons_injured]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="number_of_persons_injured"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_persons_injured]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input].Columns[collision_id]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="collision_id"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[collision_id]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input].Columns[crash_time]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="crash_time"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_time]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input].Columns[factor_clean]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="factor_clean"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[factor_clean]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input].Columns[borough_clean]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="borough_clean"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[borough_clean]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[persons_injured_int]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[persons_injured_int]"
+                      name="persons_injured_int"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_persons_injured]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[collision_id_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="32"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[collision_id_str]"
+                      name="collision_id_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[collision_id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[crash_time_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="5"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[crash_time_str]"
+                      name="crash_time_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_time]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[factor_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[factor_str]"
+                      name="factor_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[factor_clean]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[borough_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[borough_str]"
+                      name="borough_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[borough_clean]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Crashes\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Crashes\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Inputs[Derived Column Input].Columns[crash_date]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="crash_date"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_date]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Inputs[Derived Column Input].Columns[borough]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="borough"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[borough]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Inputs[Derived Column Input].Columns[contributing_factor_vehicle_1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="contributing_factor_vehicle_1"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_1]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT Load Crashes\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[crash_date_clean]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[crash_date_clean]"
+                      name="crash_date_clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBDATE)[SUBSTRING](#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_date]},1,10)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBDATE)SUBSTRING(crash_date,1,10)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[borough_clean]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[borough_clean]"
+                      name="borough_clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[LEN]([LTRIM]([RTRIM]([ISNULL](#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[borough]}) ? "" : #{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[borough]}))) == 0 ? "UNKNOWN" : [UPPER]([LTRIM]([RTRIM](#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[borough]})))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">LEN(LTRIM(RTRIM(ISNULL(borough) ? "" : borough))) == 0 ? "UNKNOWN" : UPPER(LTRIM(RTRIM(borough)))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[factor_clean]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[factor_clean]"
+                      name="factor_clean"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[LEN]([LTRIM]([RTRIM]([ISNULL](#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_1]}) ? "" : #{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_1]}))) == 0 ? "UNSPECIFIED" : [UPPER]([LTRIM]([RTRIM](#{Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_1]})))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">LEN(LTRIM(RTRIM(ISNULL(contributing_factor_vehicle_1) ? "" : contributing_factor_vehicle_1))) == 0 ? "UNSPECIFIED" : UPPER(LTRIM(RTRIM(contributing_factor_vehicle_1)))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT Load Crashes\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Crashes\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Crashes\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[src_Crashes_CSV]"
+                  connectionManagerRefId="Package.ConnectionManagers[src_Crashes_CSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[crash_date]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_date]"
+                      name="crash_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[crash_time]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[crash_time]"
+                      name="crash_time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[borough]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[borough]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[borough]"
+                      name="borough"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[zip_code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[zip_code]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[zip_code]"
+                      name="zip_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[latitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[latitude]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[latitude]"
+                      name="latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[longitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[longitude]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[longitude]"
+                      name="longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[location]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[location]"
+                      length="500"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[location]"
+                      name="location"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[on_street_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[on_street_name]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[on_street_name]"
+                      name="on_street_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[off_street_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[off_street_name]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[off_street_name]"
+                      name="off_street_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[cross_street_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[cross_street_name]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[cross_street_name]"
+                      name="cross_street_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_persons_injured]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_persons_injured]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_persons_injured]"
+                      name="number_of_persons_injured"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_persons_killed]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_persons_killed]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_persons_killed]"
+                      name="number_of_persons_killed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_pedestrians_injured]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_pedestrians_injured]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_pedestrians_injured]"
+                      name="number_of_pedestrians_injured"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_pedestrians_killed]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_pedestrians_killed]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_pedestrians_killed]"
+                      name="number_of_pedestrians_killed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_cyclist_injured]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_cyclist_injured]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_cyclist_injured]"
+                      name="number_of_cyclist_injured"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_cyclist_killed]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_cyclist_killed]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_cyclist_killed]"
+                      name="number_of_cyclist_killed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_motorist_injured]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_motorist_injured]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_motorist_injured]"
+                      name="number_of_motorist_injured"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_motorist_killed]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_motorist_killed]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[number_of_motorist_killed]"
+                      name="number_of_motorist_killed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_1]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_1]"
+                      name="contributing_factor_vehicle_1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_2]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_2]"
+                      name="contributing_factor_vehicle_2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_3]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_3]"
+                      name="contributing_factor_vehicle_3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_4]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_4]"
+                      name="contributing_factor_vehicle_4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_5]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[contributing_factor_vehicle_5]"
+                      name="contributing_factor_vehicle_5"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[collision_id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[collision_id]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[collision_id]"
+                      name="collision_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code1]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code1]"
+                      name="vehicle_type_code1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code2]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code2]"
+                      name="vehicle_type_code2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code_3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code_3]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code_3]"
+                      name="vehicle_type_code_3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code_4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code_4]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code_4]"
+                      name="vehicle_type_code_4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code_5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code_5]"
+                      length="255"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].Columns[vehicle_type_code_5]"
+                      name="vehicle_type_code_5"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[crash_date]"
+                      dataType="wstr"
+                      length="255"
+                      name="crash_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[crash_time]"
+                      dataType="wstr"
+                      length="255"
+                      name="crash_time" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[borough]"
+                      dataType="wstr"
+                      length="255"
+                      name="borough" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[zip_code]"
+                      dataType="wstr"
+                      length="255"
+                      name="zip_code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[latitude]"
+                      dataType="wstr"
+                      length="255"
+                      name="latitude" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[longitude]"
+                      dataType="wstr"
+                      length="255"
+                      name="longitude" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[location]"
+                      dataType="wstr"
+                      length="500"
+                      name="location" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[on_street_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="on_street_name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[off_street_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="off_street_name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[cross_street_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="cross_street_name" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_persons_injured]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_persons_injured" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_persons_killed]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_persons_killed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_pedestrians_injured]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_pedestrians_injured" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_pedestrians_killed]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_pedestrians_killed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_cyclist_injured]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_cyclist_injured" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_cyclist_killed]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_cyclist_killed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_motorist_injured]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_motorist_injured" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[number_of_motorist_killed]"
+                      dataType="wstr"
+                      length="255"
+                      name="number_of_motorist_killed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_1]"
+                      dataType="wstr"
+                      length="255"
+                      name="contributing_factor_vehicle_1" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_2]"
+                      dataType="wstr"
+                      length="255"
+                      name="contributing_factor_vehicle_2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="contributing_factor_vehicle_3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="contributing_factor_vehicle_4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[contributing_factor_vehicle_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="contributing_factor_vehicle_5" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[collision_id]"
+                      dataType="wstr"
+                      length="255"
+                      name="collision_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code1]"
+                      dataType="wstr"
+                      length="255"
+                      name="vehicle_type_code1" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code2]"
+                      dataType="wstr"
+                      length="255"
+                      name="vehicle_type_code2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="vehicle_type_code_3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="vehicle_type_code_4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[vehicle_type_code_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="vehicle_type_code_5" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Crashes\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Stg_Crashes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Crashes\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BJVCHL6\SQLEXPRESS.NYC_Crashes_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BJVCHL6\SQLEXPRESS.NYC_Crashes_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[persons_injured_int]"
+                      cachedDataType="i4"
+                      cachedName="persons_injured_int"
+                      externalMetadataColumnId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[persons_injured]"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[persons_injured_int]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[crash_date_clean]"
+                      cachedDataType="dbDate"
+                      cachedName="crash_date_clean"
+                      externalMetadataColumnId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[crash_date]"
+                      lineageId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output].Columns[crash_date_clean]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[collision_id_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="32"
+                      cachedName="collision_id_str"
+                      externalMetadataColumnId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[collision_id]"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[collision_id_str]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[crash_time_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="crash_time_str"
+                      externalMetadataColumnId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[crash_time]"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[crash_time_str]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[borough_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="borough_str"
+                      externalMetadataColumnId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borough]"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[borough_str]" />
+                    <inputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[factor_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="factor_str"
+                      externalMetadataColumnId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[contributing_factor]"
+                      lineageId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output].Columns[factor_str]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[collision_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      name="collision_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[crash_date]"
+                      dataType="dbDate"
+                      name="crash_date" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[crash_time]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="crash_time" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borough]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="borough" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[contributing_factor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="contributing_factor" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[persons_injured]"
+                      dataType="i4"
+                      name="persons_injured" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Crashes\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Crashes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Crashes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Load Crashes.Paths[Data Conversion Output]"
+              endId="Package\DFT Load Crashes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT Load Crashes\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT Load Crashes.Paths[Derived Column Output]"
+              endId="Package\DFT Load Crashes\Data Conversion.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\DFT Load Crashes\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT Load Crashes.Paths[Flat File Source Output]"
+              endId="Package\DFT Load Crashes\Derived Column.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\DFT Load Crashes\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="169.333333333334,42.6666666666667"
+          Id="Package\DFT Load Crashes"
+          TopLeft="137.49999795109,100.57894926157" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Load Crashes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\DFT Load Crashes\Flat File Source"
+          TopLeft="78.1249988358469,13.0000002446928" />
+        <NodeLayout
+          Size="156,42.6666666666667"
+          Id="Package\DFT Load Crashes\Derived Column"
+          TopLeft="51.8749992270022,211.421056611056" />
+        <EdgeLayout
+          Id="Package\DFT Load Crashes.Paths[Flat File Source Output]"
+          TopLeft="155.45833216918,55.6666669113594">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-25.583332942178,155.754389699696"
+              Start="0,0"
+              End="-25.583332942178,148.254389699696">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,73.8771948498482" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,73.8771948498482"
+                    Point2="0,77.8771948498482"
+                    Point3="-4,77.8771948498482" />
+                  <mssgle:LineSegment
+                    End="-21.583332942178,77.8771948498482" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.583332942178,77.8771948498482"
+                    Point2="-25.583332942178,77.8771948498482"
+                    Point3="-25.583332942178,81.8771948498482" />
+                  <mssgle:LineSegment
+                    End="-25.583332942178,148.254389699696" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\DFT Load Crashes\Data Conversion"
+          TopLeft="49.999999254942,398.192989938587" />
+        <EdgeLayout
+          Id="Package\DFT Load Crashes.Paths[Derived Column Output]"
+          TopLeft="129.604165907639,254.087723277723">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,144.105266660865"
+              Start="0,0"
+              End="0,136.605266660865">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,136.605266660865" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\DFT Load Crashes\OLE DB Destination"
+          TopLeft="36.2499994598328,582.263168854397" />
+        <EdgeLayout
+          Id="Package\DFT Load Crashes.Paths[Data Conversion Output]"
+          TopLeft="126.458332690721,440.859656605254">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,141.403512249143"
+              Start="0,0"
+              End="0,133.903512249143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,133.903512249143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Load Crashes\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

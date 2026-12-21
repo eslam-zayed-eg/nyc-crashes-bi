@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37627.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "NYC_Crashes_SSIS", "NYC_Crashes_SSIS.dtproj", "{529B1EC7-4954-4DD5-8EF2-B723AC737BCC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{529B1EC7-4954-4DD5-8EF2-B723AC737BCC}.Development|Default.ActiveCfg = Development
+		{529B1EC7-4954-4DD5-8EF2-B723AC737BCC}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4635A282-DBE7-477A-900F-A20FBF695CD3}
+	EndGlobalSection
+EndGlobal
