@@ -1,0 +1,7 @@
+*.csv
+*.bak
+*.mdf
+*.ldf
+bin/
+obj/
+.vs/
